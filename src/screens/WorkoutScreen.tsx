@@ -134,10 +134,10 @@ function EntryCard({
   const exercise = exercises.get(entry.exerciseId)
   const previous = lastResult(entry.exerciseId, data.workouts.filter((w) => w.id !== workout.id))
 
-  // The boxes keep their own text so they can be emptied and retyped. Last session's numbers
-  // only prefill the starting value; they must not come back when a box is cleared.
+  // The boxes keep their own text so they can be emptied and retyped. Last session's weight
+  // only prefills the starting value (reps start empty); they must not come back when a box is cleared.
   const [weightText, setWeightText] = useState(() => numberText(entry.weight ?? previous?.entry.weight))
-  const [repsText, setRepsText] = useState(() => numberText(entry.reps ?? previous?.entry.reps))
+  const [repsText, setRepsText] = useState(() => numberText(entry.reps))
 
   function markDone() {
     onChange({ status: 'done', weight: parseNumber(weightText), reps: parseNumber(repsText) })
