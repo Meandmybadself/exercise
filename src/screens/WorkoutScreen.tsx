@@ -34,17 +34,20 @@ export function WorkoutScreen() {
 
   return (
     <div className="screen">
-      <div className="screen-header">
-        <h1>Workout</h1>
-        <div className="timer-block">
+      <h1 style={{ marginBottom: 12 }}>Workout</h1>
+      <div className="workout-bar">
+        <div className="workout-bar-row">
           <ElapsedTime workout={workout} className={`timer ${isFinished ? 'muted' : ''}`} />
-          <div className="muted small">
-            {isFinished ? 'final time' : 'elapsed'} · {done}/{total}
+          <div className="workout-bar-count">
+            <strong>
+              {done}/{total}
+            </strong>
+            <span className="muted small"> exercises done</span>
           </div>
         </div>
-      </div>
-      <div className="progress">
-        <div style={{ width: `${total ? (done / total) * 100 : 0}%` }} />
+        <div className="progress">
+          <div style={{ width: `${total ? (done / total) * 100 : 0}%` }} />
+        </div>
       </div>
 
       {total === 0 && !isFinished && (
