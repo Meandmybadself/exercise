@@ -94,6 +94,18 @@ body {
   margin-bottom: 16px;
 }
 
+/* Pins the workout clock to the top. Negative margins cancel .screen's padding
+   so the opaque background spans the full width and the safe-area inset. */
+.sticky-top {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg);
+  margin: calc(-16px - env(safe-area-inset-top)) -16px 0;
+  padding: calc(16px + env(safe-area-inset-top)) 16px 1px;
+}
+
 h1 {
   font-size: 28px;
   font-weight: 800;
